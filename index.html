@@ -1,0 +1,250 @@
+<!-- <!doctype html>
+<html lang="it">
+<head>
+<title>Orologio</title>
+<script type="text/javascript">
+function cambia_ora(){
+d = new Date();
+// Estrae le ore, i minuti e i secondi
+h = d.getHours();
+m = d.getMinutes();
+s = d.getSeconds();
+ms = d.getMilliseconds();
+s += ms/1000;
+m += s/60;
+h += m/60;
+var canvas = document.getElementById("mioCanvas");
+var context = canvas.getContext("2d");
+// Disegna il quadrante
+context.beginPath();
+context.arc(200, 200, 150, 0, 2 * Math.PI, false);
+context.closePath();
+context.fillStyle = "#EEEEFF";
+context.fill();
+context.lineWidth = 1;
+context.strokeStyle = "#000055";
+context.stroke();
+// Lancetta dei secondi
+var Sangolo = s * Math.PI / 30;
+var Sx = 200 + 100 * Math.sin(Sangolo);
+var Sy = 200 - 100 * Math.cos(Sangolo);
+context.strokeStyle = "#CD5C5C"	;
+context.beginPath();
+context.moveTo(200 + 75 * Math.sin(Sangolo), 200 - 75 * Math.cos(Sangolo));
+context.lineTo(200, 200);
+context.closePath();
+context.lineWidth = 1;
+context.stroke();
+// Lancetta dei minuti
+context.strokeStyle="#0000ff";
+var Mangolo = m * Math.PI / 30;
+var Mx = 200 + 145 * Math.sin(Mangolo);
+var My = 200 - 145 * Math.cos(Mangolo);
+context.beginPath();
+context.moveTo(200, 200);
+context.lineTo(Mx, My);
+context.closePath();
+context.lineWidth = 3;
+context.stroke();
+// Lancetta delle ore
+var Hangolo = h * Math.PI / 6;
+var Hx = 200 + 100 * Math.sin(Hangolo);
+var Hy = 200 - 100 * Math.cos(Hangolo);
+context.beginPath();
+context.moveTo(200, 200);
+context.lineTo(Hx, Hy);
+context.closePath();
+context.lineWidth = 5;
+context.stroke();
+// Scrive i numeri 12-3-6-9 in alto al centro
+context.font = "32pt Arial";
+context.strokeText("12", 171, 100);
+context.font="32pt Arial";
+context.strokeText("3",320,215);
+context.font="32pt Arial";
+context.strokeText("6",188,340);
+context.font="32pt Arial";
+context.strokeText("9",60,215);
+/*for(var j=1;j<13;j++){
+  var angolo1=j*Math.PI/6;
+  var x= 200 + 120 * Math.sin(angolo1);
+  var y = 200 - 120 * Math.cos(angolo1);
+  context.font = "20pt Arial";
+context.strokeText(j, x, y);
+}*/
+//disegno trattini 
+context.strokeStyle="#000000";
+for(var i=0;i<60;i++){
+  var contr=i%5;
+  var angolo = i * Math.PI / 30;
+  var x1= 200 + 150 * Math.sin(angolo);
+  var y1 = 200 - 150 * Math.cos(angolo);
+   var x2 = 200 + 140 * Math.sin(angolo);
+  var y2 = 200 - 140 * Math.cos(angolo);
+  if(i==15||i==30||i==45||i==0){
+    context.beginPath();
+  context.moveTo(200 + 120 * Math.sin(angolo), 200 - 120 * Math.cos(angolo));
+  context.lineTo(x1, y1);
+  context.closePath();
+  context.lineWidth = 1;
+  context.stroke();
+  }
+else if(contr==0){
+   context.beginPath();
+  context.moveTo(200 + 120 * Math.sin(angolo), 200 - 120 * Math.cos(angolo));
+  context.lineTo(x1, y1);
+  context.closePath();
+  context.lineWidth = 1;
+  context.stroke();
+}else{
+  //context.strokeStyle="#000000";
+  context.beginPath();
+  context.moveTo(x2, y2);
+  context.lineTo(x1, y1);
+  context.closePath();
+  context.lineWidth = 1;
+  context.stroke();
+  
+}
+}
+// L'orologio si aggiorna ogni 25 millisecondi
+setTimeout("cambia_ora()", 25);
+}
+</script>
+</head>
+<body onload="cambia_ora()">
+<canvas id="mioCanvas" width="700" height="700">
+Attenzione: Il tuo browser non supporta il tag canvas.
+</canvas>
+</body>
+</html> -->
+
+
+<!doctype html>
+<html lang="it">
+<head>
+<title>Orologio Analogico</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Tailwind CSS + DaisyUI -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdn.jsdelivr.net/npm/daisyui@2.51.5/dist/full.css" rel="stylesheet" />
+
+<script type="text/javascript">
+function cambia_ora(){
+    let d = new Date();
+    let h = d.getHours();
+    let m = d.getMinutes();
+    let s = d.getSeconds();
+    let ms = d.getMilliseconds();
+    s += ms/1000;
+    m += s/60;
+    h += m/60;
+
+    const canvas = document.getElementById("mioCanvas");
+    const context = canvas.getContext("2d");
+
+    // Cancella il canvas
+    context.clearRect(0,0,canvas.width,canvas.height);
+
+    // Quadrante
+    context.beginPath();
+    context.arc(200,200,150,0,2*Math.PI,false);
+    context.closePath();
+    context.fillStyle = "#f0f4ff";
+    context.fill();
+    context.lineWidth = 1;
+    context.strokeStyle = "#000055";
+    context.stroke();
+
+    // Lancetta secondi
+    let Sangolo = s * Math.PI / 30;
+    context.strokeStyle = "#CD5C5C";
+    context.beginPath();
+    context.moveTo(200 + 75 * Math.sin(Sangolo), 200 - 75 * Math.cos(Sangolo));
+    context.lineTo(200,200);
+    context.closePath();
+    context.lineWidth = 1;
+    context.stroke();
+
+    // Lancetta minuti
+    context.strokeStyle="#0000ff";
+    let Mangolo = m * Math.PI / 30;
+    let Mx = 200 + 145 * Math.sin(Mangolo);
+    let My = 200 - 145 * Math.cos(Mangolo);
+    context.beginPath();
+    context.moveTo(200,200);
+    context.lineTo(Mx, My);
+    context.closePath();
+    context.lineWidth = 3;
+    context.stroke();
+
+    // Lancetta ore
+    let Hangolo = h * Math.PI / 6;
+    let Hx = 200 + 100 * Math.sin(Hangolo);
+    let Hy = 200 - 100 * Math.cos(Hangolo);
+    context.beginPath();
+    context.moveTo(200,200);
+    context.lineTo(Hx, Hy);
+    context.closePath();
+    context.lineWidth = 5;
+    context.stroke();
+
+    // Numeri principali
+    context.font = "32pt Arial";
+    context.strokeText("12", 171,100);
+    context.strokeText("3",320,215);
+    context.strokeText("6",188,340);
+    context.strokeText("9",60,215);
+
+    // Trattini
+    context.strokeStyle="#000000";
+    for(let i=0;i<60;i++){
+        let contr=i%5;
+        let angolo=i*Math.PI/30;
+        let x1=200+150*Math.sin(angolo);
+        let y1=200-150*Math.cos(angolo);
+        let x2=200+140*Math.sin(angolo);
+        let y2=200-140*Math.cos(angolo);
+
+        if(i==0||i==15||i==30||i==45){
+            context.beginPath();
+            context.moveTo(200 + 120 * Math.sin(angolo), 200 - 120 * Math.cos(angolo));
+            context.lineTo(x1, y1);
+            context.closePath();
+            context.lineWidth=1;
+            context.stroke();
+        } else if(contr==0){
+            context.beginPath();
+            context.moveTo(200 + 120 * Math.sin(angolo), 200 - 120 * Math.cos(angolo));
+            context.lineTo(x1, y1);
+            context.closePath();
+            context.lineWidth=1;
+            context.stroke();
+        } else {
+            context.beginPath();
+            context.moveTo(x2, y2);
+            context.lineTo(x1, y1);
+            context.closePath();
+            context.lineWidth=1;
+            context.stroke();
+        }
+    }
+
+    setTimeout(cambia_ora,25);
+}
+</script>
+
+</head>
+<body class="bg-base-200 flex items-center justify-center min-h-screen">
+  <div class="card shadow-xl p-6 bg-base-100 flex flex-col items-center">
+    <h1 class="text-4xl font-bold mb-4 text-center text-primary">Orologio Analogico</h1>
+    <canvas id="mioCanvas" width="400" height="400" class="rounded-lg shadow-md bg-base-200"></canvas>
+  </div>
+
+  <script>
+    window.onload = cambia_ora;
+  </script>
+</body>
+</html>
